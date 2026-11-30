@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina 3</title>
+    <style>
+        body{
+            background-image: url(No\ Container.webp);
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        .container{
+            display: flex;
+            gap: 10x;
+        }
+        .box{
+            flex:1;
+            background: #004080;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .coluna{
+            width: 45%;
+            display: inline-block;
+            background: #eaf2ff;
+            margin: 5px;
+            padding: 10px;
+        }
+        @media (max-width: 600px){
+            .coluna{
+                width: 100%;
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <dive>
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+    </dive>
+    <div class="coluna"><h3>Coluna 1</h3><p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Non quae aut quo dolores minima, vitae voluptatum sit! Mollitia repellat rerum amet quo debitis sequi, quasi distinctio facere atque, in deserunt. Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis id mollitia quia quas molestiae, maiores vero. Dolores vero at illo, nihil commodi, consectetur suscipit accusantium soluta ad laudantium perspiciatis magni.</p></div>
+    <div class="coluna"><h3>Coluna 2</h3><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad soluta minus, exercitationem tenetur quibusdam dicta quo eum consectetur cum, veniam id ut non! Incidunt consectetur et ratione corporis, excepturi voluptate!</p></div>
+</body>
+</html>

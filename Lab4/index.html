@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio 4</title>
+    <style>
+        a {
+            color: #004080;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+            color: #00264d;
+        }
+        input:focus {
+            border: 2px solid #004080;
+            outline: none;
+        }
+
+        div.banner{
+            height: 150px;
+            background: linear-gradient(to right, #004080, #66a3ff);
+            color: white;
+            text-align: center;
+            line-height: 150px;
+            font-size: 24px;
+        }
+        .caixa {
+            width: 300px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 8px rgb(0,0,0,0.3);
+            background: white;
+        }
+
+        body{
+            background-image: url(segredo.jpg);
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        tabela{
+            border-collapse: collapse;
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #004080;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        form { max-width:300px; margin:auto; }
+        label { display:block; margin-top:10px; }
+        input, textarea {
+        width:100%; padding:8px;
+        border:1px solid #ccc; border-radius:4px;
+              }
+        button {
+        margin-top:10px; background:#004080;
+        color:white; border:none; padding:10px;
+        border-radius:4px; cursor:pointer;
+               }
+        button:hover { background:#0066cc; }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <h1>Banner com degrade</h1>
+    </div>
+    <a href="#">Passe o mouse aqui</a><br><br>
+    <input type="text" placeholder="Clique pra testar o foco"><br><br>
+    <div class="caixa">
+        <h3>Caixa com sombra</h3>
+        <p>Visual moderno com bordas arredondadas.</p>
+    </div><br>
+    <table>
+        <tr><th>Nome</th><th>Nota</th></tr>
+        <tr><th>Ana</th><th>9.0</th></tr>
+        <tr><th>Bruno</th><th>8.5</th></tr>
+    </table>
+    <form>
+        <label>Nome</label>
+        <input type="text">
+        <label>Mensagem</label>
+        <textarea rows="3"></textarea>
+        <button>Enviar</button>
+    </form>
+    
+</body>
+</html>
