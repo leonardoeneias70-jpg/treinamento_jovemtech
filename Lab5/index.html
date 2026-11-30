@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório 5</title>
+    <style>
+        .amostra {
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+            color: white;
+            text-align: center;
+            line-height: 100px;
+            font-weight: bold;
+        }
+
+        .azul {
+            background: #004080;
+        }
+
+        .vermelho {
+            background: #e30613;
+        }
+
+        .cinza {
+            background: #666;
+        }
+
+        .branco {
+            background: #f2f2f2;
+            color: #333;
+        }
+
+        .principal {
+            float: left;
+            width: 70%;
+            background: #f9f9f9;
+            padding: 10px;
+        }
+
+        .lateral {
+            float: right;
+            width: 25%;
+            background: #eaf2ff;
+            padding: 10px;
+        }
+
+        .container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            flex: 1;
+            background: #eaf2ff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .grade {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .item {
+            background: #004080;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .perfil {
+            display: flex;
+            align-items: center;
+            background: #f7f9fc;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card {
+            width: 220px;
+            background-color: white;
+            border-radius: 8px;
+
+            imag.card {
+                width: 100%;
+                background: white;
+                border-radius: 6px;
+            }
+        }
+
+        h3.card {
+            color: #004080;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        img.galeria {
+            width: 100%;
+            border-radius: 6px;
+        }
+
+        img {
+            border-radius: 50%;
+            width: 120px;
+            margin-right: 20px;
+        }
+
+        h2.perfil {
+            color: #004080;
+        }
+
+        header {
+            background: #004080;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        form {
+            max-width: 400px;
+            margin: auto;
+            background: #f7f9fc;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #004080;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0066cc;
+        }
+
+        footer {
+            clear: both;
+            background: #004080;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="#">Início</a>
+            <a href="#">Cursos</a>
+            <a href="#">Contato</a>
+        </nav>
+    </header>
+    <h1>Paleta SENAI</h1>
+    <div class="amostra azul">AZUL</div>
+    <div class="amostra vermelho">VRMELHO</div>
+    <div class="amostra cinza">CINZA</div>
+    <div class="amostra branco">BRANCO</div>
+
+    <div class="principal">
+        <h2>Contéudo</h2>
+        <p>Texto principal</p>
+    </div>
+    <div class="lateral">
+        <h3>Lateral</h3>
+        <p>Links e avisos</p>
+    </div><br><br><br><br><br><br><br><br><br>
+
+    <div class="container">
+        <div class="box">Coluna 1</div>
+        <div class="box">Coluna 2</div>
+        <div class="box">Coluna 3</div>
+    </div><br>
+    <div>
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+    </div>
+    <div class="perfil">
+        <img src="imagens/Leon Perfil.jpg" alt="Minha foto de perfil, confia!">
+        <div>
+            <h2 class="perfil">Nome do Aluno</h2>
+            <p>Aluno do Curso Técnico em Informática para Internet - SENAI/SE.</p>
+        </div>
+    </div>
+    <div class="container">
+        <div><img src="imagens/OIF.webp" alt="Projeto 1">
+            <h3></h3>
+            <p></p>Descrisão Breve, Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis deleniti est vel
+            aliquid quae recusandae molestiae aperiam quam reprehenderit consequatur possimus molestias laboriosam, modi
+            quas cum nihil soluta debitis enim!
+        </div>
+        <div><img src="imagens/OIP.webp" alt="Projeto 2">
+            <h3></h3>
+            <p></p>Descrisão Breve, Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sapiente a ratione dolorem
+            velit nulla sed aperiam temporibus tempore odio, itaque, fuga voluptates, modi amet sunt accusamus autem
+            facere? Ab, eum?
+        </div>
+    </div>
+    <div class="galeria">
+        <img src="imagens/aura 1.webp">
+        <img src="imagens/aura 2.webp"><br>
+        <img src="imagens/aura 3.webp">
+        <img src="imagens/aura 4.webp">
+    </div>
+    <br>
+    <form>
+        <h2>Contato</h2>
+        <label>Nome:</label>
+        <input type="text">
+        <label>Mensagem:</label>
+        <input type="email">
+        <textarea rows="4"></textarea>
+        <button>Enviar</button>
+    </form>
+    <footer>Rodapé fixo!</footer>
+</body>
+
+</html>
