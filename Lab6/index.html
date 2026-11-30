@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório 6 - JavaScript</title>
+</head>
+<body>
+    <h1>Bem-Vindo ao JavaScript!</h1>
+    <h2 id="mensagem">Texto Original</h2>
+    <button onclick="mudarTexto()">Clique aqui</button>
+    <p id="texto">Passe o mouse qui</p>
+    <input id="n1" type="number" placeholder="Número 1">
+    <input id="n2" type="number" placeholder="Número 2">
+    <button onclick="somar()">Somar</button>
+    <p id="resultado"></p>
+
+    <script>
+        alert("Olá, aluno SENAI! Este é seu primeiro código JavaScript.")
+        function mudarTexto(){
+            document.getElementById("mensagem").innerText = "Texto alterado com JavaScript";
+            let none = prompt("Qual é o seu nome?");
+            document.weite("<h2>Olá, " + nome + "!</h2>")
+        }
+        
+        let n1 = Number(prompt("Digite um número:"));
+        let n2 = Number(prompt("Digite outro número:"));
+        let soma = n1 + n2;
+        document.write("<p>A soma é: <b>" + soma + "</b></p>");
+
+        let idade = prompt("Qual sua idade")
+        if (idade >= 18) {
+            document.write("<p>VocÊ é maior de idade.</p>");
+        } else {
+            document.write("<p>Você é menor de idade.</p>")
+        }
+        for(let i = 1; i <= 5; i++){
+            document.write("Número: " + i + "<br>");
+        }
+        const t = document.getElementById("texto");
+        t.onmouseover = () => t.style.color = "blue";
+        t.onmouseout = () => t.style.color = "black";
+
+        let alunos = ["Ana", "Bruno", "Carla"];
+        for(let i=0; i<alunos.length; i++){
+            document.write("<p>Aluno: " + alunos[1] + "</p>");
+        }
+
+        function dobro(x){ return x * 2; }
+        let num = Number(prompt("Digite um número:"));
+        document.write("<p>O dobro de " + num + " é " + dobro(num) + "</p>");
+
+        function somar(){
+            let n1 = Number(document.getElementById)("n1").value;
+            let n2 = Number(document.getElementById)("n2").value;
+            document.getElementById("resultado").innerText = "Resultado:" + (n1 + n2);
+        }
+    </script>
+</body>
+</html>
