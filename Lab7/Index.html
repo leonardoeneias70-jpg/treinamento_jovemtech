@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório 7</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 50px;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        input {
+            padding: 5px;
+            margin: 5px;
+        }
+        
+        li {
+            list-style: none;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #texto {
+            display: none;
+            margin-top: 10px;
+            color: #004080;
+        }
+
+        .escuro {
+            background: #222;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Mudar a Cor do Fundo</h1>
+    <button onclick="document.body.style.background='lightblue'">Azul</button>
+    <button onclick="document.body.style.background='lightgreen'">Verde</button>
+    <button onclick="document.body.style.background='white'">Branco</button>
+    <h2>Mostrar ou Ocultar Texto</h2>
+    <button onclick="document.getElementById('texto').style.display='block'">Mostrar Texto</button>
+    <button onclick="document.getElementById('texto').style.display='none'">Ocultar Texto</button>
+    <p id="texto">Este é um texto aparece e desaparece com JavaScript!</p>
+    <div id="mensagem">Clique no botão abaixo.</div>
+    <button onclick="mudar()">Alterar Texto</button>
+    <p id="aviso">Aguarde 5 segundos...</p>
+    <p>Clique : <span id="contador">0</span></p>
+    <button onclick="contar()">Clique Aqui</button>
+    <form onsubmit="return validar()">
+        <input id="nome" placeholder="Digite seu nome">
+        <button>Enviar</button>
+    </form>
+    <img id="foto" src="imagens/OIP.webp" width="200">
+    <button onclick="trocar()">Trocar Imagem</button>
+    <button onclick="document.body.classList.toggle('escuro')">Alternar Tema</button>
+    <p>Este texto muda de cor conforme o tema.</p>
+    <h2>Lista de Tarefas</h2>
+    <input id="tarefa" placeholder="Digite uma tarefa">
+    <button onclick="adicionar()">Adicionar</button>
+    <ul id="lista"></ul>
+    <script>
+        function mudar() {
+            document.getElementById('mensagem').innerHTML = "<b>Texto foi alterado dinamicamente!</b>";
+        }
+
+        setTimeout(function () {
+            document.getElementById('aviso').innerHTML = "<b>5 segundos se passaram!</b>";
+        }, 5000);
+        let n = 0;
+        function contar() {
+            n++;
+            document.getElementById('contador').innerHTML = n;
+        }
+
+        function validar() {
+            let nome = document.getElementById('nome').value;
+
+            if (nome == "") {
+                alert("Preencha o campo antes de enviar!");
+                return false;
+            }
+
+            alert("Formulário enviado com sucesso!");
+            return true;
+        }
+
+        function trocar() {
+            let img = document.getElementById('foto');
+
+            if (img.src.includes("AA2htQni.jpg")) {
+                img.src = "imagens/OIP.webp";
+            } else {
+                img.src = "imagens/AA2htQni.jpg";
+            }
+        }
+
+        function adicionar() {
+            let texto = document.getElementById('tarefa').value;
+            if (texto !== "") {
+                let li = document.createElement('li');
+                li.textContent = texto;
+                document.getElementById('lista').appendChild(li);
+                document.getElementById('tarefa').value = "";
+            }
+        }
+    </script>
+</body>
+
+</html>
