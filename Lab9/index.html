@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratório 09 – Codificação para Front-End</title>
+
+  <style>
+    body {
+      transition: .3s;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .dark {
+      background: #222;
+      color: #fff;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0008;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .box {
+      background: #fff;
+      color: #222;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 420px;
+      width: 90%;
+    }
+
+    details {
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    details[open] {
+      border-color: #004080;
+      background: #f3f8ff;
+      color: #222;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 6px #0001;
+      color: #222;
+      background: #fff;
+    }
+
+    .card h3 {
+      margin: 4px 0;
+    }
+
+    .fav {
+      float: right;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Laboratório 09 – Front-End</h1>
+
+  <!-- PRÁTICA 01 – Validação de formulário -->
+  <h2>Validação de formulário</h2>
+
+  <form id="cad" novalidate>
+    <label>Nome:
+      <input id="nome" required minlength="3">
+    </label><br>
+
+    <label>Email:
+      <input id="email" type="email" required>
+    </label><br>
+
+    <button type="submit">Enviar</button>
+    <p id="erros"></p>
+  </form>
+
+  <hr>
+
+  <!-- PRÁTICA 02 – Máscara de telefone -->
+  <h2>Máscara de telefone</h2>
+
+  <input id="tel" placeholder="(00) 00000-0000" maxlength="15">
+
+  <hr>
+
+  <!-- PRÁTICA 03 – Modal -->
+  <h2>Modal</h2>
+
+  <button id="abre">Abrir modal</button>
+
+  <div id="modalAviso" class="modal" aria-hidden="true"
+       role="dialog" aria-modal="true">
+
+    <div class="box">
+      <h2>Aviso</h2>
+      <p>Conteúdo da janela.</p>
+      <button id="fecha" aria-label="Fechar">Fechar</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PRÁTICA 04 – Tabs -->
+  <h2>Abas</h2>
+
+  <div role="tablist" aria-label="Conteúdo">
+    <button role="tab" aria-selected="true"
+            aria-controls="p1" id="t1">HTML</button>
+
+    <button role="tab" aria-selected="false"
+            aria-controls="p2" id="t2">CSS</button>
+
+    <button role="tab" aria-selected="false"
+            aria-controls="p3" id="t3">JS</button>
+  </div>
+
+  <section id="p1" role="tabpanel">Estrutura...</section>
+  <section id="p2" role="tabpanel" hidden>Estilos...</section>
+  <section id="p3" role="tabpanel" hidden>Interatividade...</section>
+
+  <hr>
+
+  <!-- PRÁTICA 05 – Accordion -->
+  <h2>Perguntas frequentes</h2>
+
+  <details>
+    <summary>O que é Front-End?</summary>
+    <p>É a parte visual e interativa dos sites.</p>
+  </details>
+
+  <details>
+    <summary>Quais linguagens?</summary>
+    <p>HTML, CSS e JavaScript.</p>
+  </details>
+
+  <hr>
+
+  <!-- PRÁTICA 06 – Lazy Loading -->
+  <h2>Imagens</h2>
+
+  <img data-src="foto1.jpg" alt="Foto 1" width="200">
+  <img data-src="foto2.jpg" alt="Foto 2" width="200">
+
+  <hr>
+
+  <!-- PRÁTICA 07 – API -->
+  <h2>Lista de posts</h2>
+
+  <ul id="posts"></ul>
+
+  <hr>
+
+  <!-- PRÁTICA 08 – Debounce -->
+  <h2>Busca com debounce</h2>
+
+  <input id="q" placeholder="Filtrar...">
+
+  <ul id="lista">
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+    <li>React</li>
+  </ul>
+
+  <hr>
+
+  <!-- PRÁTICA 09 – localStorage -->
+  <h2>Preferência de tema</h2>
+
+  <button id="tema">Alternar Tema</button>
+
+  <hr>
+
+  <!-- PRÁTICA 10 – Catálogo -->
+  <h2>Catálogo de posts</h2>
+
+  <input id="busca" placeholder="Buscar...">
+
+  <div id="grid" class="grid"></div>
+
+  <div id="modalCatalogo" class="modal"
+       aria-hidden="true" role="dialog" aria-modal="true">
+
+    <div class="box">
+      <h2 id="mt"></h2>
+      <p id="mb"></p>
+      <button id="mclose">Fechar</button>
+    </div>
+  </div>
+
+
+  <script>
+    // REFERÊNCIAS DOS ELEMENTOS
+    const cad = document.getElementById('cad');
+    const nome = document.getElementById('nome');
+    const email = document.getElementById('email');
+    const erros = document.getElementById('erros');
+    const tel = document.getElementById('tel');
+
+    const modalAviso = document.getElementById('modalAviso');
+    const abre = document.getElementById('abre');
+    const fecha = document.getElementById('fecha');
+
+    const tabs = [
+      document.getElementById('t1'),
+      document.getElementById('t2'),
+      document.getElementById('t3')
+    ];
+
+    const panels = [
+      document.getElementById('p1'),
+      document.getElementById('p2'),
+      document.getElementById('p3')
+    ];
+
+    const posts = document.getElementById('posts');
+    const q = document.getElementById('q');
+    const lista = document.getElementById('lista');
+    const tema = document.getElementById('tema');
+
+    const busca = document.getElementById('busca');
+    const grid = document.getElementById('grid');
+
+    const modalCatalogo = document.getElementById('modalCatalogo');
+    const mt = document.getElementById('mt');
+    const mb = document.getElementById('mb');
+    const mclose = document.getElementById('mclose');
+
+
+    // PRÁTICA 01 – VALIDAÇÃO DE FORMULÁRIO
+
+    cad.onsubmit = (e) => {
+      e.preventDefault();
+
+      const msgs = [];
+
+      if (!nome.checkValidity()) {
+        msgs.push("Nome é obrigatório (mínimo de 3 caracteres).");
+      }
+
+      if (!email.checkValidity()) {
+        msgs.push("E-mail inválido.");
+      }
+
+      if (msgs.length) {
+        erros.innerText = msgs.join(" ");
+      } else {
+        erros.innerText = "Cadastro enviado com sucesso!";
+        cad.reset();
+      }
+    };
+
+
+    // PRÁTICA 02 – MÁSCARA DE TELEFONE
+
+    tel.addEventListener('input', () => {
+      let v = tel.value.replace(/\D/g, "").slice(0, 11);
+
+      v = v.replace(/^(\d{2})(\d)/, "($1) $2")
+           .replace(/(\d{5})(\d)/, "$1-$2");
+
+      tel.value = v;
+    });
+
+
+    // PRÁTICA 03 – MODAL
+
+    let lastFocus = null;
+
+    abre.onclick = () => {
+      lastFocus = document.activeElement;
+      modalAviso.style.display = 'flex';
+      modalAviso.setAttribute('aria-hidden', 'false');
+      fecha.focus();
+    };
+
+    fecha.onclick = () => {
+      modalAviso.style.display = 'none';
+      modalAviso.setAttribute('aria-hidden', 'true');
+      lastFocus?.focus();
+    };
+
+    modalAviso.addEventListener('click', (e) => {
+      if (e.target === modalAviso) fecha.click();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' &&
+          modalAviso.style.display === 'flex') {
+        fecha.click();
+      }
+    });
+
+
+    // PRÁTICA 04 – TABS
+
+    function ativa(i) {
+      tabs.forEach((tb, idx) => {
+        tb.setAttribute('aria-selected', idx === i);
+        tb.tabIndex = idx === i ? 0 : -1;
+      });
+
+      panels.forEach((p, idx) => {
+        p.hidden = idx !== i;
+      });
+    }
+
+    tabs.forEach((tb, i) => {
+      tb.onclick = () => ativa(i);
+
+      tb.onkeydown = (e) => {
+        let proximo = i;
+
+        if (e.key === 'ArrowRight') {
+          proximo = (i + 1) % tabs.length;
+        }
+
+        if (e.key === 'ArrowLeft') {
+          proximo = (i - 1 + tabs.length) % tabs.length;
+        }
+
+        if (proximo !== i) {
+          e.preventDefault();
+          ativa(proximo);
+          tabs[proximo].focus();
+        }
+      };
+    });
+
+
+    // PRÁTICA 06 – LAZY LOADING
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const img = e.target;
+          img.src = img.dataset.src;
+          io.unobserve(img);
+        }
+      });
+    });
+
+    document.querySelectorAll('img[data-src]').forEach(img => {
+      io.observe(img);
+    });
+
+
+    // PRÁTICA 07 – CONSUMO DE API
+
+    async function carregar() {
+      try {
+        const resp = await fetch(
+          'https://jsonplaceholder.typicode.com/posts?_limit=5'
+        );
+
+        if (!resp.ok) throw new Error('Erro ao buscar posts.');
+
+        const dados = await resp.json();
+
+        posts.innerHTML = dados.map(p =>
+          `<li><b>${p.title}</b><br>${p.body}</li>`
+        ).join('');
+
+      } catch (erro) {
+        posts.innerHTML = '<li>Não foi possível carregar os posts.</li>';
+        console.error(erro);
+      }
+    }
+
+    carregar();
+
+
+    // PRÁTICA 08 – DEBOUNCE
+
+    function debounce(fn, t = 300) {
+      let id;
+
+      return (...a) => {
+        clearTimeout(id);
+        id = setTimeout(() => fn(...a), t);
+      };
+    }
+
+    const filtra = debounce(() => {
+      const termo = q.value.toLowerCase();
+
+      [...lista.children].forEach(li => {
+        li.style.display =
+          li.textContent.toLowerCase().includes(termo) ? '' : 'none';
+      });
+    });
+
+    q.addEventListener('input', filtra);
+
+
+    // PRÁTICA 09 – LOCALSTORAGE
+
+    function aplicaTema() {
+      document.body.classList.toggle(
+        'dark',
+        localStorage.getItem('tema') === 'dark'
+      );
+    }
+
+    aplicaTema();
+
+    tema.onclick = () => {
+      const novo = document.body.classList.contains('dark')
+        ? 'light'
+        : 'dark';
+
+      localStorage.setItem('tema', novo);
+      aplicaTema();
+    };
+
+
+    // PRÁTICA 10 – CATÁLOGO
+
+    const FAV_KEY = 'favoritos';
+
+    const favs = new Set(
+      JSON.parse(localStorage.getItem(FAV_KEY) || '[]')
+    );
+
+    function render(items) {
+      grid.innerHTML = items.map(it => `
+        <div class="card">
+          <button class="fav" aria-label="Favoritar"
+                  data-id="${it.id}">
+            ${favs.has(it.id) ? '★' : '☆'}
+          </button>
+
+          <h3>${it.title.slice(0, 20)}...</h3>
+
+          <p>${it.body.slice(0, 80)}...</p>
+
+          <button class="det" data-id="${it.id}">
+            Detalhes
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function load() {
+      try {
+        const r = await fetch(
+          'https://jsonplaceholder.typicode.com/posts?_limit=20'
+        );
+
+        if (!r.ok) throw new Error('Erro ao carregar catálogo.');
+
+        const data = await r.json();
+
+        render(data);
+
+        busca.oninput = () => {
+          const t = busca.value.toLowerCase();
+
+          render(data.filter(d =>
+            d.title.toLowerCase().includes(t) ||
+            d.body.toLowerCase().includes(t)
+          ));
+        };
+
+        grid.onclick = (e) => {
+
+          if (e.target.classList.contains('det')) {
+            const id = Number(e.target.dataset.id);
+            const post = data.find(d => d.id === id);
+
+            if (!post) return;
+
+            mt.textContent = post.title;
+            mb.textContent = post.body;
+
+            modalCatalogo.style.display = 'flex';
+            modalCatalogo.setAttribute('aria-hidden', 'false');
+
+            mclose.focus();
+          }
+
+          if (e.target.classList.contains('fav')) {
+            const id = Number(e.target.dataset.id);
+
+            favs.has(id) ? favs.delete(id) : favs.add(id);
+
+            localStorage.setItem(
+              FAV_KEY,
+              JSON.stringify([...favs])
+            );
+
+            e.target.textContent = favs.has(id) ? '★' : '☆';
+          }
+        };
+
+      } catch (erro) {
+        grid.innerHTML = '<p>Não foi possível carregar o catálogo.</p>';
+        console.error(erro);
+      }
+    }
+
+    mclose.onclick = () => {
+      modalCatalogo.style.display = 'none';
+      modalCatalogo.setAttribute('aria-hidden', 'true');
+    };
+
+    modalCatalogo.addEventListener('click', (e) => {
+      if (e.target === modalCatalogo) mclose.click();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' &&
+          modalCatalogo.style.display === 'flex') {
+        mclose.click();
+      }
+    });
+
+    load();
+
+  </script>
+
+</body>
+</html>

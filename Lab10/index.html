@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório 10 - Codificação para Front-End</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 8px;
+      color: #000;
+      background: #fff;
+      font: 16px Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    header {
+      padding: 12px 0;
+      border-bottom: 1px solid #999;
+    }
+
+    header>div,
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    header p {
+      margin: 4px 0 0;
+    }
+
+    main {
+      padding: 12px 0;
+    }
+
+    .intro {
+      margin: 0 0 18px;
+    }
+
+    .grid {
+      display: block;
+    }
+
+    .panel {
+      background: #fff;
+      border: 0;
+      border-bottom: 1px solid #bbb;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 18px 0;
+      margin: 0;
+      min-width: 0;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: #000;
+    }
+
+    .help,
+    .small {
+      color: #333;
+      font-size: 15px;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    input {
+      padding: 5px 7px;
+      margin: 4px 0 8px;
+      max-width: 100%;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .row input {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .result {
+      margin-top: 10px;
+      padding: 8px;
+      border: 1px solid #bbb;
+      min-height: 36px;
+      overflow-wrap: anywhere;
+    }
+
+    .mover-box {
+      height: 60px;
+      width: 60px;
+      background: #777;
+      transition: transform .55s;
+    }
+
+    .mover-box.mover {
+      transform: translateX(160px);
+    }
+
+    .carousel {
+      position: relative;
+      max-width: 480px;
+    }
+
+    .carousel img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .carousel-caption {
+      margin-top: 4px;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .clock {
+      font-size: 28px;
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 16px;
+      max-width: 420px;
+      border: 1px solid #777;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: #777;
+      transition: width .25s;
+    }
+
+    #todoList {
+      padding-left: 22px;
+    }
+
+    #todoList li {
+      padding: 4px 0;
+    }
+
+    #todoList li button {
+      margin-left: 8px;
+    }
+
+    #todoList label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    #todoList input {
+      width: auto;
+      margin: 0;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: #666;
+    }
+
+    .profile {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .profile img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+    }
+
+    .profile h3 {
+      margin: 0;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #aaa;
+    }
+
+    .weather-card {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #aaa;
+      display: none;
+    }
+
+    .weather-card.show {
+      display: block;
+    }
+
+    .weather-temp {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 0;
+    }
+
+    @media (max-width: 560px) {
+
+      header>div,
+      main {
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+
+      .carousel img {
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div>
+      <h1>LABORATÓRIO 10: Codificação para Front-End</h1>
+      <p>Prof. Ely Barbosa de Matos</p>
+    </div>
+  </header>
+  <main>
+    <p class="intro">Práticas de Codificação para Front-End.</p>
+    <div class="grid">
+      <section class="panel">
+        <h2>01 · Animação CSS controlada por JS</h2>
+        <p class="help">Clique para mover a caixa e alterar sua cor.</p>
+        <div id="movingBox" class="mover-box"></div>
+        <p><button id="moveButton">Mover / voltar</button></p>
+      </section>
+      <section class="panel">
+        <h2>02 · Carrossel automático de imagens</h2>
+        <p class="help">Avança a cada 2 segundos; use os controles para navegar.</p>
+        <div class="carousel"><img id="carouselImage" alt="Paisagem">
+          <div class="carousel-caption" id="carouselCaption"></div>
+        </div>
+        <div class="carousel-controls"><button id="previousImage">Anterior</button><button
+            id="pauseCarousel">Pausar</button><button id="nextImage">Próxima</button></div>
+      </section>
+      <section class="panel">
+        <h2>03 · Relógio digital em tempo real</h2>
+        <div id="digitalClock" class="clock">--:--:--</div>
+        <div id="todayDate" class="small"></div>
+      </section>
+      <section class="panel">
+        <h2>04 · Barra de progresso automática</h2>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Progresso" aria-valuemin="0"
+          aria-valuemax="100" aria-valuenow="0">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="row"><strong id="progressText">0%</strong><button id="startProgress">Iniciar progresso</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>05 · Lista de tarefas com localStorage</h2>
+        <p class="help">Adicione, conclua e exclua tarefas. Elas ficam salvas neste navegador.</p>
+        <form id="todoForm" class="row"><input id="todoInput" placeholder="Digite uma tarefa..." maxlength="120"
+            aria-label="Nova tarefa"><button>Adicionar</button></form>
+        <ul id="todoList"></ul>
+        <p id="todoEmpty" class="small">Nenhuma tarefa adicionada ainda.</p>
+      </section>
+      <section class="panel">
+        <h2>06 · Cotação do dólar (API)</h2>
+        <p class="help">Consulta USD/BRL pela AwesomeAPI.</p><button id="loadCurrency">Atualizar cotação</button>
+        <div id="currencyResult" class="result" aria-live="polite">Clique em “Atualizar cotação”.</div>
+      </section>
+      <section class="panel">
+        <h2>07 · Busca de usuário do GitHub</h2>
+        <form id="githubForm" class="row"><input id="githubUser" placeholder="Usuário GitHub"
+            aria-label="Usuário GitHub"><button>Buscar</button></form>
+        <div id="githubResult" class="result" aria-live="polite">O perfil aparecerá aqui.</div>
+      </section>
+      <section class="panel">
+        <h2>08 · Gráfico com Canvas API</h2>
+        <p class="help">Gráfico de barras com valores de exemplo.</p><canvas id="chartCanvas" width="420" height="220"
+          role="img" aria-label="Gráfico de barras com valores 50, 90, 30 e 70"></canvas>
+      </section>
+      <section class="panel">
+        <h2>09 · Som ao clicar</h2>
+        <p class="help">O som é sintetizado pelo navegador; não precisa de arquivo MP3.</p><button id="soundButton">♪
+          Tocar som</button> <span id="soundStatus" class="small" aria-live="polite"></span>
+      </section>
+      <section class="panel">
+        <h2>10 · Painel de clima</h2>
+        <p class="help">Digite uma cidade. Configure sua chave OpenWeather no código para ativar a consulta.</p>
+        <form id="weatherForm" class="row"><input id="cityInput" placeholder="Ex.: Aracaju"
+            aria-label="Cidade"><button>Buscar clima</button></form>
+        <div id="weatherResult" class="weather-card" aria-live="polite"></div>
+        <p class="small">A chave de API não está incluída.</p>
+      </section>
+    </div>
+  </main>
+  <footer>Bom Trabalho!!!</footer>
+  <script>
+    "use strict";
+    // 01 — Animação CSS
+    const movingBox = document.getElementById("movingBox");
+    document.getElementById("moveButton").addEventListener("click", () => movingBox.classList.toggle("mover"));
+
+    // 02 — Carrossel automático
+    const slides = [
+      { src: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000&auto=format&fit=crop", alt: "Montanhas e paisagem ao ar livre" },
+      { src: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000&auto=format&fit=crop", alt: "Lago cercado por montanhas" },
+      { src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1000&auto=format&fit=crop", alt: "Lago e montanhas" }
+    ];
+    let slideIndex = 0, carouselTimer = null;
+    const carouselImage = document.getElementById("carouselImage");
+    function showSlide(index) { slideIndex = (index + slides.length) % slides.length; carouselImage.src = slides[slideIndex].src; carouselImage.alt = slides[slideIndex].alt; document.getElementById("carouselCaption").textContent = `Imagem ${slideIndex + 1} de ${slides.length}`; }
+    function startCarousel() { clearInterval(carouselTimer); carouselTimer = setInterval(() => showSlide(slideIndex + 1), 2000); document.getElementById("pauseCarousel").textContent = "Pausar"; }
+    function stopCarousel() { clearInterval(carouselTimer); carouselTimer = null; document.getElementById("pauseCarousel").textContent = "Continuar"; }
+    document.getElementById("previousImage").onclick = () => showSlide(slideIndex - 1);
+    document.getElementById("nextImage").onclick = () => showSlide(slideIndex + 1);
+    document.getElementById("pauseCarousel").onclick = () => carouselTimer ? stopCarousel() : startCarousel();
+    showSlide(0); startCarousel();
+
+    // 03 — Relógio
+    function updateClock() { const now = new Date(); document.getElementById("digitalClock").textContent = now.toLocaleTimeString("pt-BR"); document.getElementById("todayDate").textContent = now.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" }); }
+    updateClock(); setInterval(updateClock, 1000);
+
+    // 04 — Progresso
+    let progressTimer = null, progress = 0;
+    const progressFill = document.getElementById("progressFill"), progressText = document.getElementById("progressText"), progressTrack = document.getElementById("progressTrack");
+    function updateProgress() { progressFill.style.width = progress + "%"; progressText.textContent = progress + "%"; progressTrack.setAttribute("aria-valuenow", String(progress)); }
+    document.getElementById("startProgress").onclick = () => { clearInterval(progressTimer); progress = 0; updateProgress(); progressTimer = setInterval(() => { progress = Math.min(progress + 10, 100); updateProgress(); if (progress >= 100) clearInterval(progressTimer); }, 300); };
+
+    // 05 — To-do persistente
+    const TODO_KEY = "laboratorio10_tarefas";
+    let tasks = []; try { tasks = JSON.parse(localStorage.getItem(TODO_KEY) || "[]"); } catch { tasks = []; } if (!Array.isArray(tasks)) tasks = [];
+    const todoList = document.getElementById("todoList"), todoEmpty = document.getElementById("todoEmpty");
+    function saveTasks() { localStorage.setItem(TODO_KEY, JSON.stringify(tasks)); }
+    function renderTasks() { todoList.replaceChildren(); todoEmpty.hidden = tasks.length > 0; tasks.forEach((task, index) => { const li = document.createElement("li"), label = document.createElement("label"), check = document.createElement("input"), span = document.createElement("span"), remove = document.createElement("button"); check.type = "checkbox"; check.checked = !!task.done; check.onchange = () => { tasks[index].done = check.checked; saveTasks(); renderTasks(); }; span.textContent = task.text; if (task.done) span.classList.add("done"); remove.type = "button"; remove.textContent = "Excluir"; remove.onclick = () => { tasks.splice(index, 1); saveTasks(); renderTasks(); }; label.append(check, span); li.append(label, remove); todoList.append(li); }); }
+    document.getElementById("todoForm").onsubmit = e => { e.preventDefault(); const input = document.getElementById("todoInput"), value = input.value.trim(); if (!value) { input.focus(); return; } tasks.push({ text: value, done: false }); saveTasks(); renderTasks(); input.value = ""; input.focus(); }; renderTasks();
+
+    // 06 — Cotação USD/BRL
+    document.getElementById("loadCurrency").onclick = async () => { const out = document.getElementById("currencyResult"); out.textContent = "Consultando cotação..."; try { const r = await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL"); if (!r.ok) throw Error(); const d = await r.json(), bid = Number(d?.USDBRL?.bid); if (!Number.isFinite(bid)) throw Error(); out.textContent = "1 USD = " + bid.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); } catch { out.textContent = "Não foi possível carregar a cotação. Verifique a conexão e tente novamente."; } };
+
+    // 07 — GitHub
+    document.getElementById("githubForm").onsubmit = async e => { e.preventDefault(); const username = document.getElementById("githubUser").value.trim(), out = document.getElementById("githubResult"); if (!username) { out.textContent = "Digite um usuário do GitHub."; return; } out.textContent = "Buscando perfil..."; try { const r = await fetch("https://api.github.com/users/" + encodeURIComponent(username)); if (r.status === 404) throw Error("Usuário não encontrado."); if (!r.ok) throw Error("Falha na consulta ao GitHub."); const u = await r.json(); out.replaceChildren(); const profile = document.createElement("div"); profile.className = "profile"; const img = document.createElement("img"); img.src = u.avatar_url; img.alt = "Foto de " + u.login; const info = document.createElement("div"), name = document.createElement("h3"), link = document.createElement("a"), bio = document.createElement("p"); name.textContent = u.name || u.login; link.href = u.html_url; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "@" + u.login; bio.textContent = u.bio || "Sem biografia pública."; info.append(name, link, bio); profile.append(img, info); const stats = document.createElement("p"); stats.textContent = `Repositórios: ${u.public_repos} · Seguidores: ${u.followers} · Seguindo: ${u.following}`; out.append(profile, stats); } catch (err) { out.textContent = err.message || "Erro ao buscar usuário."; } };
+
+    // 08 — Canvas
+    const canvas = document.getElementById("chartCanvas"), ctx = canvas.getContext("2d"), values = [50, 90, 30, 70], labels = ["A", "B", "C", "D"];
+    ctx.fillStyle = "#64748b"; ctx.font = "12px Arial"; ctx.fillText("Valores", 12, 16); ctx.strokeStyle = "#dbe2ee"; ctx.beginPath(); ctx.moveTo(28, 185); ctx.lineTo(405, 185); ctx.stroke();
+    values.forEach((v, i) => { const x = 48 + i * 90, h = v * 1.55; ctx.fillStyle = "#3157d5"; ctx.fillRect(x, 185 - h, 48, h); ctx.fillStyle = "#172033"; ctx.textAlign = "center"; ctx.fillText(String(v), x + 24, 175 - h); ctx.fillText(labels[i], x + 24, 204); });
+
+    // 09 — Som com Web Audio
+    document.getElementById("soundButton").onclick = () => { const status = document.getElementById("soundStatus"); try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) throw Error("Áudio não suportado."); const ac = new AC(), osc = ac.createOscillator(), gain = ac.createGain(); osc.type = "sine"; osc.frequency.setValueAtTime(660, ac.currentTime); osc.frequency.exponentialRampToValueAtTime(440, ac.currentTime + .12); gain.gain.setValueAtTime(.18, ac.currentTime); gain.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .18); osc.connect(gain); gain.connect(ac.destination); osc.start(); osc.stop(ac.currentTime + .18); osc.onended = () => ac.close(); status.textContent = " Som reproduzido!"; } catch (err) { status.textContent = " " + err.message; } };
+
+    // 10 — OpenWeather
+    // Troque o texto abaixo pela sua chave pessoal da OpenWeather.
+    const OPENWEATHER_API_KEY = "COLOQUE_SUA_CHAVE_AQUI";
+    document.getElementById("weatherForm").onsubmit = async e => { e.preventDefault(); const city = document.getElementById("cityInput").value.trim(), card = document.getElementById("weatherResult"); card.classList.add("show"); if (!city) { card.textContent = "Digite uma cidade."; return; } if (OPENWEATHER_API_KEY === "COLOQUE_SUA_CHAVE_AQUI") { card.textContent = "Para ativar o clima, adicione sua chave OpenWeather na variável OPENWEATHER_API_KEY, no código."; return; } card.textContent = "Buscando clima..."; try { const url = new URL("https://api.openweathermap.org/data/2.5/weather"); url.search = new URLSearchParams({ q: city, appid: OPENWEATHER_API_KEY, units: "metric", lang: "pt_br" }); const r = await fetch(url), d = await r.json(); if (!r.ok) throw Error(d.message || "Não foi possível consultar o clima."); card.replaceChildren(); const title = document.createElement("h3"), desc = document.createElement("p"), temp = document.createElement("div"), extra = document.createElement("p"); title.textContent = d.name; desc.textContent = d.weather?.[0]?.description || ""; temp.className = "weather-temp"; temp.textContent = Math.round(d.main.temp) + "°C"; extra.textContent = `Sensação térmica: ${Math.round(d.main.feels_like)}°C · Umidade: ${d.main.humidity}%`; card.append(title, desc, temp, extra); } catch (err) { card.textContent = err.message || "Erro ao consultar o clima."; } };
+  </script>
+</body>
+
+</html>
